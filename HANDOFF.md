@@ -8,9 +8,14 @@
   tecla `dictate`, tests JUnit y CI. Además se instaló el SDK de Android
   (`platforms;android-36`, `build-tools;36.0.0`) en `/opt/android-sdk` para
   intentar compilar en local.
-- **Estado:** lógica pura con **26 tests OK** (`CommandLine`, `Command`,
-  `SpokenPunctuation`). Compilación Android (`gradle test` / `assembleDebug`) en
-  curso en segundo plano; ver `/tmp/gradle-test.log`.
+- **Estado:** rama `termux` publicada en
+  https://github.com/ivanJossephChuctayaPaucar/TermuxKeyboard. CI verde
+  ([run 47931380643](https://github.com/ivanJossephChuctayaPaucar/TermuxKeyboard/actions/runs/47931380643)):
+  tests, `assembleDebug` y artefacto APK correctos.
+- **APK:** `Termux-Keyboard-debug.apk` (3,3 MB, `com.termuxkeyboard.debug`,
+  `0.1.0-termux`), con `assets/commands.txt` y `libcdict_java.so` para
+  arm64-v8a, armeabi-v7a, x86 y x86_64. Descargado en
+  `/root/tk-artifact/` para revisión.
 
 ## Decisiones (cerradas)
 
@@ -73,6 +78,16 @@
 - `.github/workflows/make-apk.yml` — JDK 21, `setup-android` con SDK 36,
   build-tools 36 y NDK 27.2; se dispara también en la rama `termux`.
 - `README.md`, `PLAN.md`, `docs/TERMUX-KEYBOARD.md` actualizados.
+
+## Validación local (sin construir el APK)
+
+- Las 62 fuentes Java de `srcs/juloo.keyboard2` y `vendor/cdict/java` compilan
+  con `javac` contra `android-36/android.jar`, el `R.jar` generado y los AAR de
+  AndroidX: **0 errores**.
+- La suite JUnit completa (upstream + termux) pasa: **47 tests OK**.
+- Los recursos XML de debug se procesaron correctamente con `aapt2` (el build
+  local llegó hasta `compileDebugJavaWithJavac` antes de detenerse).
+- La compilación del APK y el build nativo (NDK) quedan para CI.
 
 ## Comandos útiles
 

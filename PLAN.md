@@ -123,10 +123,12 @@ Un token es un comando si:
 - [x] Tecla `dictate` (swipe desde Enter) y disponible como extra key.
 - [x] CI de GitHub Actions actualizado (JDK 21, SDK 36, NDK 27.2).
 - [x] `RECORD_AUDIO`, actividad de permiso y `queries` de reconocimiento.
+- [x] **CI verde**: tests, `assembleDebug` y APK publicado como artefacto
+  (`Termux-Keyboard-debug.apk`, 3,3 MB).
 
 ### Pendiente
 
-- [ ] Compilar el APK en CI y probarlo en un dispositivo con Termux real.
+- [ ] Instalar el APK de CI y probarlo en un dispositivo con Termux real.
 - [ ] Verificar en dispositivo: Delete, flechas, Ctrl, pegado y aceptación.
 - [ ] Ajustar la lista de comandos según uso real.
 - [ ] Editor de comandos de usuario en ajustes (hoy: fichero externo o preferencia).
