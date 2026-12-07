@@ -10,6 +10,7 @@ import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
 import java.util.Iterator;
 import juloo.keyboard2.suggestions.Suggestions;
+import juloo.keyboard2.termux.TerminalMode;
 
 public final class KeyEventHandler
   implements Config.IKeyEventHandler,
@@ -20,6 +21,7 @@ public final class KeyEventHandler
   IReceiver _recv;
   Autocapitalisation _autocap;
   Suggestions _suggestions;
+  TerminalMode _terminal;
   CurrentlyTypedWord _typedword;
   /** State of the system modifiers. It is updated whether a modifier is down
       or up and a corresponding key event is sent. */
@@ -35,7 +37,8 @@ public final class KeyEventHandler
   LastAction _last_action = null;
   LastAction _next_last_action = null;
 
-  public KeyEventHandler(Config conf, IReceiver recv, Suggestions sg)
+  public KeyEventHandler(Config conf, IReceiver recv, Suggestions sg,
+      TerminalMode terminal)
   {
     _config = conf;
     _recv = recv;
@@ -44,7 +47,13 @@ public final class KeyEventHandler
         this.new Autocapitalisation_callback());
     _mods = Pointers.Modifiers.EMPTY;
     _suggestions = sg;
+    _terminal = terminal;
     _typedword = new CurrentlyTypedWord(handler, this);
+  }
+
+  public TerminalMode terminal()
+  {
+    return _terminal;
   }
 
   /** Editing just started. */
@@ -138,6 +147,12 @@ public final class KeyEventHandler
 
   public void suggestion_entered(String text, boolean add_space_after)
   {
+    if (_terminal != null && _terminal.should_show_candidates())
+    {
+      _terminal.on_candidate_clicked(text);
+      _next_last_action = LastAction.SUGGESTION_ENTERED;
+      return;
+    }
     if (add_space_after)
       text = text + " ";
     String old = _typedword.get();
@@ -157,13 +172,19 @@ public final class KeyEventHandler
   @Override
   public void currently_typed_word(String word)
   {
-    _suggestions.currently_typed_word(word);
+    if (_terminal != null && _terminal.is_active())
+      _terminal.on_word_changed();
+    else
+      _suggestions.currently_typed_word(word);
   }
 
   public void dictionary_changed()
   {
     // Refresh the suggestions immediately after dictionary changed.
-    _suggestions.currently_typed_word(_typedword.get());
+    if (_terminal != null && _terminal.is_active())
+      _terminal.refresh_suggestions();
+    else
+      _suggestions.currently_typed_word(_typedword.get());
   }
 
   /** Update [_mods] to be consistent with the [mods], sending key events if
@@ -255,6 +276,8 @@ public final class KeyEventHandler
     {
       _autocap.event_sent(eventCode, metaState);
       _typedword.event_sent(eventCode, metaState);
+      if (_terminal != null)
+        _terminal.on_key_event(eventCode, metaState);
     }
   }
 
@@ -265,7 +288,15 @@ public final class KeyEventHandler
       return;
     _autocap.typed(text);
     _typedword.typed(text);
+    if (_terminal != null)
+      _terminal.on_typed(text, _meta_state);
     conn.commitText(text, 1);
+  }
+
+  /** Replace text before the cursor. Used by the terminal command bar. */
+  public void replace_text(int remove_before, String new_text)
+  {
+    replace_surrounding_text(remove_before, 0, new_text);
   }
 
   void replace_surrounding_text(int remove_before, int remove_after,
@@ -279,6 +310,11 @@ public final class KeyEventHandler
     conn.commitText(new_text, 1);
     _typedword.remove_surrounding_text(remove_before, remove_after);
     _typedword.typed(new_text);
+    if (_terminal != null)
+    {
+      _terminal.on_deleted_before(remove_before);
+      _terminal.on_typed(new_text, 0);
+    }
     conn.endBatchEdit();
   }
 
@@ -554,6 +590,11 @@ public final class KeyEventHandler
   /** Implement autocorrect when enabled in the settings. */
   void handle_space_bar()
   {
+    if (_terminal != null && _terminal.is_active())
+    {
+      send_text(" ");
+      return;
+    }
     if (_config.space_bar_auto_complete && _suggestions.count > 0
         && !_typedword.is_selection_not_empty()
         && _typedword.cursor_relative() == 0

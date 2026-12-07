@@ -30,8 +30,11 @@ import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.dict.DictionarySwitcher;
 import juloo.keyboard2.prefs.LayoutsPreference;
+import juloo.keyboard2.suggestions.CandidatesSource;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
+import juloo.keyboard2.termux.RequestMicPermissionActivity;
+import juloo.keyboard2.termux.TerminalMode;
 
 public class Keyboard2 extends InputMethodService
   implements SharedPreferences.OnSharedPreferenceChangeListener
@@ -41,6 +44,7 @@ public class Keyboard2 extends InputMethodService
   private Keyboard2View _keyboard_layout_view;
   private CandidatesView _candidates_view;
   private Suggestions _suggestions;
+  private TerminalMode _terminal;
   private KeyEventHandler _keyeventhandler;
   /** If not 'null', the layout to use instead of [_config.current_layout]. */
   private KeyboardData _currentSpecialLayout;
@@ -139,7 +143,8 @@ public class Keyboard2 extends InputMethodService
     _config = Config.globalConfig();
     Receiver recvr = this.new Receiver();
     _suggestions = new Suggestions(recvr, _config);
-    _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
+    _terminal = new TerminalMode(this, this.new TerminalHost());
+    _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions, _terminal);
     KeyValue.Stateful._handler = recvr;
     _config.handler = _keyeventhandler;
     prefs.registerOnSharedPreferenceChangeListener(this);
@@ -154,6 +159,7 @@ public class Keyboard2 extends InputMethodService
   public void onDestroy() {
     super.onDestroy();
 
+    _terminal.destroy();
     _foldStateTracker.close();
   }
 
@@ -208,14 +214,18 @@ public class Keyboard2 extends InputMethodService
 
   private void refresh_candidates_view()
   {
-    boolean should_show =
-      _config.suggestions_enabled
-      && _config.editor_config.should_show_candidates_view
-      && !_config.split_layout;
+    boolean terminal = _terminal.should_show_candidates();
+    boolean should_show = terminal
+      || (_config.suggestions_enabled
+          && _config.editor_config.should_show_candidates_view
+          && !_config.split_layout);
     if (should_show)
     {
-      _candidates_view.refresh_config(_config);
-      _keyeventhandler.dictionary_changed();
+      _candidates_view.refresh_config(_config, !terminal);
+      if (terminal)
+        _candidates_view.set_candidates(_terminal);
+      else
+        _keyeventhandler.dictionary_changed();
     }
     _candidates_view.setVisibility(should_show ? View.VISIBLE : View.GONE);
   }
@@ -263,6 +273,7 @@ public class Keyboard2 extends InputMethodService
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
     _config.editor_config.refresh(info, getResources());
+    _terminal.start(info, _config);
     refresh_config();
     _currentSpecialLayout = refresh_special_layout();
     _keyboard_layout_view.setKeyboard(current_layout());
@@ -373,6 +384,7 @@ public class Keyboard2 extends InputMethodService
   public void onFinishInputView(boolean finishingInput)
   {
     super.onFinishInputView(finishingInput);
+    _terminal.cancel_dictation();
     _keyboard_layout_view.reset();
   }
 
@@ -520,6 +532,10 @@ public class Keyboard2 extends InputMethodService
         case CHANGE_DICTIONARY:
           new DictionarySwitcher(Keyboard2.this, _dictionaries, this).choose();
           break;
+
+        case DICTATE:
+          _terminal.toggle_dictation();
+          break;
       }
     }
 
@@ -548,21 +564,25 @@ public class Keyboard2 extends InputMethodService
       return _handler;
     }
 
-    public void set_suggestions(Suggestions suggestions)
+    public void set_candidates(CandidatesSource candidates)
     {
-      _candidates_view.set_candidates(suggestions);
+      _candidates_view.set_candidates(candidates);
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)
     {
+      CandidatesSource src = _terminal.should_show_candidates()
+        ? _terminal : _suggestions;
+      String s;
       switch (q)
       {
-        case Complete_first: return _suggestions.suggestions[0];
-        case Complete_second: return _suggestions.suggestions[1];
-        case Complete_third: return _suggestions.suggestions[2];
-        case Complete_emoji: return _suggestions.emoji_suggestion;
+        case Complete_first: s = src.get(0); break;
+        case Complete_second: s = src.get(1); break;
+        case Complete_third: s = src.get(2); break;
+        case Complete_emoji: s = src.emoji(); break;
+        default: s = null; break;
       }
-      return "";
+      return s == null ? "" : s;
     }
 
     public void on_change_dictionary(String dict_name)
@@ -573,6 +593,40 @@ public class Keyboard2 extends InputMethodService
     public void launch_dictionaries_activity()
     {
       Keyboard2.this.launch_dictionaries_activity();
+    }
+  }
+
+  /** Glue between [TerminalMode] and the keyboard's input pipeline. */
+  private final class TerminalHost implements TerminalMode.Host
+  {
+    @Override
+    public void terminal_commit(String text)
+    {
+      _keyeventhandler.send_text(text);
+    }
+
+    @Override
+    public void terminal_replace_before(int chars, String text)
+    {
+      _keyeventhandler.replace_text(chars, text);
+    }
+
+    @Override
+    public void terminal_refresh_candidates()
+    {
+      _candidates_view.set_candidates(_terminal);
+    }
+
+    @Override
+    public void terminal_request_mic_permission()
+    {
+      start_activity(RequestMicPermissionActivity.class);
+    }
+
+    @Override
+    public Handler terminal_handler()
+    {
+      return _handler;
     }
   }
 

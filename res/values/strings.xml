@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_release">Unexpected Keyboard</string>
-    <string name="app_name_debug">Unexpected Keyboard (Debug)</string>
-    <string name="short_description">Lightweight and privacy-conscious virtual keyboard for Android.</string>
+    <string name="app_name_release">Termux Keyboard</string>
+    <string name="app_name_debug">Termux Keyboard (Debug)</string>
+    <string name="short_description">Terminal-first keyboard for Termux with command completion and dictation.</string>
     <string name="store_description">The main feature is that you can type more characters by swiping the keys towards the corners.\n\nThis application was originally designed for programmers using Termux.\nNow perfect for everyday use.\n\nThis application contains no ads and is Open Source.</string>
     <string name="pref_portrait">In portrait mode</string>
     <string name="pref_portrait_unfolded">In portrait mode unfolded</string>
@@ -33,6 +33,14 @@
     <string name="pref_extra_keys_title">Add keys to the keyboard</string>
     <string name="pref_extra_keys_custom">Add custom keys</string>
     <string name="pref_extra_keys_internal">Select keys to add to the keyboard</string>
+    <string name="pref_category_terminal">Terminal (Termux)</string>
+    <string name="pref_terminal_mode_title">Suggest commands in Termux</string>
+    <string name="pref_terminal_mode_summary">Show command completion above the keyboard while typing in Termux</string>
+    <string name="pref_dictation_terminal_punctuation_title">Spoken punctuation in commands</string>
+    <string name="pref_dictation_terminal_punctuation_summary">Turn “dash”, “dot”, “slash”… into symbols when dictating in Termux</string>
+    <string name="pref_dictation_language_title">Dictation language</string>
+    <string name="pref_dictation_language_summary">BCP-47 tag such as es-ES or en-US. Empty uses the system language.</string>
+    <string name="key_descr_dictate">In-process dictation</string>
     <string name="pref_category_suggestions">Suggestions</string>
     <string name="pref_suggestions_title">Suggestions</string>
     <string name="pref_suggestions_summary">Enable word completion and spell checking</string>

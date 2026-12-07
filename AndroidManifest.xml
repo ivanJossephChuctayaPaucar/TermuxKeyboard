@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:hardwareAccelerated="false">
   <uses-permission android:name="android.permission.VIBRATE"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
@@ -26,6 +27,8 @@
       </intent-filter>
     </activity>
 
+    <activity android:name="juloo.keyboard2.termux.RequestMicPermissionActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:exported="false" />
+
     <activity android:name="juloo.keyboard2.dict.DictionariesActivity" android:icon="@mipmap/ic_launcher" android:theme="@style/appTheme" android:exported="true" android:directBootAware="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
@@ -37,6 +40,10 @@
   <queries>
     <intent>
       <action android:name="android.view.InputMethod" />
+    </intent>
+    <!-- To find the on-device speech recognition service on Android 11+. -->
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
     </intent>
   </queries>
 </manifest>

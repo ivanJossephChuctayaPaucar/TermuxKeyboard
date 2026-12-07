@@ -25,6 +25,7 @@ public class ExtraKeysPreference extends PreferenceCategory
     "meta",
     "compose",
     "voice_typing",
+    "dictate",
     "switch_clipboard",
     "accent_aigu",
     "accent_grave",
@@ -195,6 +196,7 @@ public class ExtraKeysPreference extends PreferenceCategory
       case "subscript": id = R.string.key_descr_subscript; break;
       case "superscript": id = R.string.key_descr_superscript; break;
       case "switch_greekmath": id = R.string.key_descr_switch_greekmath; break;
+      case "dictate": id = R.string.key_descr_dictate; break;
       case "undo": id = R.string.key_descr_undo; break;
       case "voice_typing": id = R.string.key_descr_voice_typing; break;
       case "ª": id = R.string.key_descr_ª; break;

@@ -173,4 +173,12 @@
     <string name="pref_suggestions_add_space_title">Añadir un espacio automáticamente</string>
     <string name="pref_suggestions_add_space_summary">Añadir un carácter de espacio después de la palabra seleccionada</string>
     <string name="pref_theme_e_gradientpurplepink">Degradado de morado a rosa</string>
+    <string name="pref_category_terminal">Terminal (Termux)</string>
+    <string name="pref_terminal_mode_title">Sugerir comandos en Termux</string>
+    <string name="pref_terminal_mode_summary">Muestra el completado de comandos sobre el teclado al escribir en Termux</string>
+    <string name="pref_dictation_terminal_punctuation_title">Puntuación hablada en comandos</string>
+    <string name="pref_dictation_terminal_punctuation_summary">Convierte «guion», «punto», «barra»… en símbolos al dictar en Termux</string>
+    <string name="pref_dictation_language_title">Idioma del dictado</string>
+    <string name="pref_dictation_language_summary">Código BCP-47 como es-ES o en-US. Vacío usa el idioma del sistema.</string>
+    <string name="key_descr_dictate">Dictado por voz integrado</string>
 </resources>

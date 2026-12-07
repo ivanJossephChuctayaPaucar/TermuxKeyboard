@@ -77,6 +77,12 @@ public final class Config
   public int clipboard_history_duration;
   public boolean space_bar_auto_complete;
   public boolean physical_keyboard_hide;
+  /** Show command suggestions when typing in Termux. */
+  public boolean terminal_mode_enabled;
+  /** Convert spoken punctuation to symbols when dictating in Termux. */
+  public boolean dictation_terminal_punctuation;
+  /** BCP-47 tag for dictation, or an empty string for the system default. */
+  public String dictation_language;
 
   // Dynamically set
   /** Configuration options implied by the connected editor. */
@@ -203,6 +209,10 @@ public final class Config
     clipboard_history_duration = Integer.parseInt(_prefs.getString("clipboard_history_duration", "5"));
     space_bar_auto_complete = _prefs.getBoolean("space_bar_auto_complete", false);
     physical_keyboard_hide = _prefs.getString("physical_keyboard_behavior", "hide").equals("hide");
+    terminal_mode_enabled = _prefs.getBoolean("terminal_mode", true);
+    dictation_terminal_punctuation =
+      _prefs.getBoolean("dictation_terminal_punctuation", true);
+    dictation_language = _prefs.getString("dictation_language", "");
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
     split_layout = get_split_layout();

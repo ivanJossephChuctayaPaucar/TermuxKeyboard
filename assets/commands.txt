@@ -1,0 +1,234 @@
+# Termux Keyboard command list
+# Format: command<TAB>description
+# Lines starting with # are ignored.
+# The order of this file is the default ranking; accepted commands get a
+# higher score and move to the top. Users can add more commands in
+# Android/data/com.termuxkeyboard/files/commands.txt
+
+# Files and directories
+ls	List directory contents
+cd	Change the current directory
+pwd	Print the working directory
+cp	Copy files or directories
+mv	Move or rename files
+rm	Remove files or directories
+mkdir	Create a directory
+rmdir	Remove an empty directory
+touch	Create a file or update its timestamp
+ln	Create links between files
+cat	Print files to standard output
+less	View a file page by page
+more	View a file page by page
+head	Print the first lines of a file
+tail	Print the last lines of a file
+chmod	Change file permissions
+chown	Change file owner and group
+stat	Display file status
+file	Identify a file type
+find	Search for files in a directory tree
+locate	Find files by name in a database
+tree	List directories as a tree
+du	Estimate file space usage
+df	Report file system disk usage
+mount	Mount a file system
+umount	Unmount a file system
+tar	Archive files
+gzip	Compress files
+gunzip	Decompress files
+zip	Create a zip archive
+unzip	Extract a zip archive
+rsync	Copy and synchronize files
+basename	Strip directory from a path
+dirname	Strip the last component from a path
+realpath	Print the resolved absolute path
+readlink	Print resolved symbolic links
+
+# Text processing
+grep	Search text with a regular expression
+egrep	Search text with an extended regular expression
+sed	Stream editor
+awk	Pattern scanning and processing language
+cut	Select parts of each line
+sort	Sort lines of text
+uniq	Report or filter repeated lines
+wc	Count lines, words and bytes
+tr	Translate or delete characters
+diff	Compare files line by line
+patch	Apply a diff to files
+echo	Print a line of text
+printf	Format and print data
+tee	Copy standard input to files and stdout
+xargs	Build and run commands from standard input
+jq	Process JSON
+yq	Process YAML
+
+# Editors and pagers
+nano	Small and friendly text editor
+vim	Vi IMproved text editor
+vi	Classic visual text editor
+emacs	Extensible text editor
+micro	Modern terminal text editor
+
+# Processes and jobs
+ps	Report process status
+top	Display running processes
+htop	Interactive process viewer
+kill	Send a signal to a process
+killall	Kill processes by name
+pkill	Signal processes by name
+pgrep	Find processes by name
+nice	Run a command with modified priority
+renice	Change the priority of running processes
+nohup	Run a command immune to hangups
+jobs	List background jobs
+fg	Move a job to the foreground
+bg	Resume a job in the background
+free	Display memory usage
+uptime	Show how long the system has been running
+watch	Run a command periodically
+lsof	List open files
+strace	Trace system calls
+ltrace	Trace library calls
+time	Measure the running time of a command
+
+# System information and sessions
+uname	Print system information
+whoami	Print the current user name
+id	Print user and group identities
+groups	Print the groups a user belongs to
+date	Print or set the system date
+cal	Display a calendar
+env	Print the environment
+export	Set an environment variable
+alias	Create a command alias
+history	Show the command history
+clear	Clear the terminal screen
+exit	Exit the shell
+logout	Exit the login shell
+reboot	Restart the device
+shutdown	Power off the device
+su	Run a command as another user
+sudo	Run a command as root
+sleep	Delay for a specified time
+seq	Print a sequence of numbers
+yes	Print a string repeatedly
+which	Locate a command
+whereis	Locate binary, source and manual files
+type	Display how a command would be interpreted
+test	Evaluate a conditional expression
+true	Do nothing and succeed
+false	Do nothing and fail
+
+# Shells and scripting
+bash	Bourne Again shell
+zsh	Z shell
+fish	Friendly interactive shell
+sh	POSIX shell
+source	Execute commands from a file
+exec	Replace the shell with a command
+eval	Evaluate arguments as a shell command
+set	Set or display shell variables
+unset	Remove shell variables
+ulimit	Control shell resource limits
+umask	Set the file creation mask
+trap	Run a command on a signal
+wait	Wait for background jobs
+shift	Shift positional parameters
+
+# Networking
+ping	Send ICMP echo requests
+curl	Transfer data from a URL
+wget	Download files from the web
+ssh	Open an SSH connection
+scp	Copy files over SSH
+sftp	Interactive SFTP client
+nc	Netcat, a TCP/IP swiss army knife
+netstat	Print network connections
+ss	Inspect socket statistics
+ip	Show and change network interfaces
+ifconfig	Configure network interfaces
+dig	Query DNS servers
+nslookup	Query DNS servers
+whois	Look up domain registration data
+traceroute	Trace the route to a host
+nmap	Network port scanner
+openssl	Cryptography and TLS toolkit
+
+# Version control
+git	Distributed version control
+gh	GitHub command line tool
+
+# Languages and build tools
+python	Python interpreter
+python3	Python 3 interpreter
+pip	Python package installer
+pip3	Python 3 package installer
+node	Node.js runtime
+npm	Node.js package manager
+npx	Run Node.js packages
+yarn	JavaScript package manager
+java	Java runtime
+javac	Java compiler
+gradle	Gradle build tool
+gcc	GNU C compiler
+g++	GNU C++ compiler
+clang	LLVM C compiler
+make	Build projects with make
+cmake	Cross-platform build system
+cargo	Rust package manager
+rustc	Rust compiler
+go	Go toolchain
+ruby	Ruby interpreter
+gem	Ruby package manager
+php	PHP interpreter
+perl	Perl interpreter
+lua	Lua interpreter
+sqlite3	SQLite command line shell
+mysql	MySQL client
+psql	PostgreSQL client
+redis-cli	Redis client
+docker	Container platform
+adb	Android Debug Bridge
+fastboot	Android fastboot tool
+
+# Packages and Termux
+apt	Package manager
+apt-get	Package manager
+apt-cache	Query the package cache
+pkg	Termux package manager
+dpkg	Debian package manager
+proot	Run programs in a chroot-like environment
+proot-distro	Manage Linux distributions with proot
+termux-setup-storage	Give Termux access to shared storage
+termux-change-repo	Change the package repository mirror
+termux-info	Show Termux and device information
+termux-wake-lock	Keep the CPU awake
+termux-wake-unlock	Release the wake lock
+termux-open	Open a file with an Android app
+termux-open-url	Open a URL in the browser
+termux-share	Share a file with Android apps
+termux-clipboard-get	Read the Android clipboard
+termux-clipboard-set	Write the Android clipboard
+termux-toast	Show an Android toast
+termux-vibrate	Vibrate the device
+termux-battery-status	Show battery status
+termux-camera-photo	Take a photo with the camera
+termux-location	Get the device location
+termux-notification	Post an Android notification
+termux-sms-send	Send an SMS
+termux-telephony-call	Place a phone call
+termux-fix-shebang	Fix shebangs to Termux paths
+termux-reload-settings	Reload Termux settings
+
+# Media
+ffmpeg	Convert audio and video
+mpv	Media player
+chafa	Display images in the terminal
+img2txt	Convert images to text
+
+# Misc
+man	Display manual pages
+help	Display shell help
+apropos	Search manual page descriptions
+bc	Arbitrary precision calculator
+date	Print or set the date and time

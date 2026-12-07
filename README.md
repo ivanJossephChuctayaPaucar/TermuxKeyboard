@@ -1,3 +1,14 @@
+# Termux Keyboard
+
+> Fork de [Unexpected Keyboard](https://github.com/Julow/Unexpected-Keyboard)
+> (GPL-3.0) para **Termux**, con autocompletado de comandos y dictado por voz en
+> proceso. Ver [`docs/TERMUX-KEYBOARD.md`](docs/TERMUX-KEYBOARD.md).
+>
+> El resto de este README es la documentación original de Unexpected Keyboard y
+> sigue siendo válida para todo lo que no sea específico de este fork.
+
+---
+
 # Unexpected Keyboard [<img src="https://hosted.weblate.org/widget/unexpected-keyboard/svg-badge.svg" alt="État de la traduction" />](https://hosted.weblate.org/engage/unexpected-keyboard/)
 
 ---

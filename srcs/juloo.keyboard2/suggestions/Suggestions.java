@@ -10,7 +10,7 @@ import juloo.keyboard2.ComposeKeyData;
 
 /** Keep track of the word being typed and provide suggestions for
     [CandidatesView]. */
-public final class Suggestions
+public final class Suggestions implements CandidatesSource
 {
   Callback _callback;
   Config _config;
@@ -45,7 +45,7 @@ public final class Suggestions
       clear();
     else
       query_suggestions(word);
-    _callback.set_suggestions(this);
+    _callback.set_candidates(this);
   }
 
   void clear()
@@ -122,8 +122,26 @@ public final class Suggestions
 
   static final int[] NO_RESULTS = new int[0];
 
+  @Override
+  public int count()
+  {
+    return count;
+  }
+
+  @Override
+  public String get(int index)
+  {
+    return (index >= 0 && index < count) ? suggestions[index] : null;
+  }
+
+  @Override
+  public String emoji()
+  {
+    return emoji_suggestion;
+  }
+
   public static interface Callback
   {
-    public void set_suggestions(Suggestions suggestions);
+    public void set_candidates(CandidatesSource candidates);
   }
 }

@@ -59,12 +59,14 @@ public class CandidatesView extends LinearLayout
     _lang_name_view = (TextView)findViewById(R.id.candidates_lang_name);
   }
 
-  public void set_candidates(Suggestions s)
+  public void set_candidates(CandidatesSource s)
   {
-    int s_count = s.count;
+    int s_count = s.count();
+    boolean dictation = s.is_dictation();
     for (int i = 0; i < Suggestions.MAX_COUNT; i++)
-      _items[i] = (i < s_count) ? s.suggestions[i] : null;
-    _items[3] = s.emoji_suggestion;
+      _items[i] = dictation && i > 0 ? null : s.get(i);
+    _items[3] = dictation ? null : s.emoji();
+    set_weight(_item_views[0], dictation ? 3.6f : 1f);
     // Hide the status message when showing candidates.
     if (s_count != 0 && _status_no_dict != null)
       _status_no_dict.setVisibility(View.GONE);
@@ -82,9 +84,24 @@ public class CandidatesView extends LinearLayout
       }
     }
     int dict_vis =
-      (should_show_dictionary_switch && s.count == 0) ? View.VISIBLE : View.GONE;
+      (should_show_dictionary_switch && s_count == 0) ? View.VISIBLE : View.GONE;
     _dictionary_switch_button.setVisibility(dict_vis);
     _lang_name_view.setVisibility(dict_vis);
+  }
+
+  /** Give the dictation preview most of the row. */
+  static void set_weight(View v, float weight)
+  {
+    ViewGroup.LayoutParams p = v.getLayoutParams();
+    if (p instanceof LinearLayout.LayoutParams)
+    {
+      LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams)p;
+      if (lp.weight != weight)
+      {
+        lp.weight = weight;
+        v.setLayoutParams(lp);
+      }
+    }
   }
 
   void clear_candidates()
@@ -98,14 +115,19 @@ public class CandidatesView extends LinearLayout
 
   public void refresh_config(Config config)
   {
+    refresh_config(config, true);
+  }
+
+  public void refresh_config(Config config, boolean dictionary_ui)
+  {
     clear_candidates();
     // The status message indicates whether the dictionaries should be
     // installed.
-    if (config.current_dictionary == null)
+    if (dictionary_ui && config.current_dictionary == null)
       inflate_status_no_dict(config);
     else if (_status_no_dict != null)
       _status_no_dict.setVisibility(View.GONE);
-    should_show_dictionary_switch = config.should_show_dictionary_switch;
+    should_show_dictionary_switch = dictionary_ui && config.should_show_dictionary_switch;
     set_sizes(config);
     SupportedDictionaries sd = SupportedDictionaries.get(getResources());
     if (config.current_dictionary_name == null)

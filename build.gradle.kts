@@ -15,13 +15,14 @@ dependencies {
 android {
   namespace = "juloo.keyboard2"
   compileSdkVersion = "android-36"
+  ndkVersion = "27.2.12479018"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2"
+    applicationId = "com.termuxkeyboard"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 58
-    versionName = "2.2.1"
+    versionCode = 1
+    versionName = "0.1.0-termux"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
